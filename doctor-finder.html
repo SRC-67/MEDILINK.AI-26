@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Finder | Medilink AI</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-teal: #008080;
+        --primary-dark: #005959;
+        --accent-mint: #f0fdfa;
+        --text-dark: #1f2937;
+        --text-muted: #6b7280;
+        --bg-light: #f9fafb;
+        --white: #ffffff;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      /* --- Navbar --- */
+      .navbar {
+        position: sticky;
+        top: 0;
+        background: var(--white);
+        padding: 0.8rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow-sm);
+        z-index: 1000;
+      }
+
+      .logo a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--primary-teal);
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+
+      .lang-btn {
+        background: var(--primary-teal);
+        color: white;
+        border: none;
+        padding: 6px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .lang-btn:hover {
+        background: var(--primary-dark);
+      }
+
+      /* --- Search & Header --- */
+      .header-section {
+        background: var(--white);
+        padding: 2rem 5% 2rem;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+      }
+
+      .search-container {
+        max-width: 600px;
+        margin: 1.5rem auto 0;
+        position: relative;
+      }
+
+      .search-container i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        outline: none;
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .search-input:focus {
+        border-color: var(--primary-teal);
+      }
+
+      /* --- Doctor Grid --- */
+      .doctor-grid {
+        padding: 2rem 5%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .doctor-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+
+      .doctor-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-teal);
+      }
+
+      .doc-img-container {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1rem;
+        position: relative;
+      }
+
+      .doc-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #eee;
+      }
+
+      .verified-badge {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: var(--primary-teal);
+        color: white;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        font-size: 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+      }
+
+      .doc-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .doc-spec {
+        color: var(--primary-teal);
+        font-weight: 500;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+
+      .doc-info-short {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      /* --- Modal --- */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        padding: 20px;
+      }
+
+      .modal-content {
+        background: var(--white);
+        width: 100%;
+        max-width: 450px;
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+        animation: slideUp 0.3s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-muted);
+      }
+
+      .modal-body {
+        text-align: center;
+      }
+
+      .modal-body img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+      }
+
+      .modal-detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.95rem;
+      }
+
+      .whatsapp-btn {
+        background: #25d366;
+        color: white;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        margin-top: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .whatsapp-btn:hover {
+        background: #128c7e;
+      }
+
+      /* --- Mobile Optimization --- */
+      @media (max-width: 600px) {
+        .doctor-grid {
+          grid-template-columns: 1fr;
+        }
+        .navbar {
+          padding: 0.8rem 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+          <i class="fa-solid fa-notes-medical"></i>
+          <span id="medlink">Medilink AI</span>
+        </a>
+      </div>
+      <button class="lang-btn" id="langToggle">বাংলা</button>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="header-section">
+      <h2 id="ui-title" style="margin-bottom: 10px">Find Your Specialist</h2>
+      <p id="ui-subtitle" style="color: var(--text-muted); font-size: 0.9rem">
+        Verified doctors at your fingertips.
+      </p>
+
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search by name or location..."
+        />
+      </div>
+    </header>
+
+    <!-- Doctor Grid -->
+    <main class="doctor-grid" id="doctorGrid">
+      <!-- JS will populate doctor cards here -->
+    </main>
+
+    <!-- Doctor Modal -->
+    <div class="modal" id="doctorModal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <div class="modal-body" id="modalBody">
+          <!-- JS populated -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- 1. Language Logic ---
+      const translations = {
+        en: {
+          title: "Find Your Specialist",
+          subtitle: "Verified doctors at your fingertips.",
+          search: "Search by name or location...",
+          profile: "View Profile",
+          exp: "Experience",
+          years: "Years",
+          degrees: "Degrees",
+          loc: "Location",
+          contact: "Contact via WhatsApp",
+          toggle: "বাংলা",
+          categories: {
+            Cardiology: "Cardiology",
+            Pediatrics: "Pediatrics",
+            Orthopedics: "Orthopedics",
+            Dermatology: "Dermatology",
+            Neurology: "Neurology",
+            Gynecology: "Gynecology",
+            Dentistry: "Dentistry",
+            "General Medicine": "General Medicine",
+          },
+        },
+        bn: {
+          title: "বিশেষজ্ঞ ডাক্তার খুঁজুন",
+          subtitle: "ভেরিফাইড ডাক্তার এখন আপনার হাতের মুঠোয়।",
+          search: "নাম অথবা লোকেশন দিয়ে খুঁজুন...",
+          profile: "প্রোফাইল দেখুন",
+          exp: "অভিজ্ঞতা",
+          years: "বছর",
+          degrees: "ডিগ্রি",
+          loc: "স্থান",
+          contact: "হোয়াটসঅ্যাপে যোগাযোগ করুন",
+          toggle: "English",
+          categories: {
+            Cardiology: "কার্ডিওলজি",
+            Pediatrics: "পেডিয়াট্রিক্স",
+            Orthopedics: "অর্থোপেডিকস",
+            Dermatology: "ডার্মাটোলজি",
+            Neurology: "নিউরোলজি",
+            Gynecology: "গাইনোকোলজি",
+            Dentistry: "ডেন্টিস্ট্রি",
+            "General Medicine": "জেনারেল মেডিসিন",
+          },
+        },
+      };
+
+      let currentLang = "en";
+
+      // --- 2. Doctor Database ---
+      const doctors = [
+        {
+          id: 1,
+          name: "Dr. Ariful Islam",
+          degrees: "MBBS, MD (Cardiology)",
+          exp: 12,
+          spec: "Cardiology",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=1",
+        },
+        {
+          id: 2,
+          name: "Dr. Sarah Zaman",
+          degrees: "MBBS, FCPS (Pediatrics)",
+          exp: 8,
+          spec: "Pediatrics",
+          loc: "Chittagong",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=2",
+        },
+        {
+          id: 3,
+          name: "Dr. Rakibul Hassan",
+          degrees: "MBBS, MS (Orthopedics)",
+          exp: 15,
+          spec: "Orthopedics",
+          loc: "Sylhet",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=3",
+        },
+        {
+          id: 4,
+          name: "Dr. Nadia Ahmed",
+          degrees: "MBBS, MD (Dermatology)",
+          exp: 6,
+          spec: "Dermatology",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=4",
+        },
+        {
+          id: 5,
+          name: "Dr. Kamal Uddin",
+          degrees: "MBBS, MD (Neurology)",
+          exp: 20,
+          spec: "Neurology",
+          loc: "Rajshahi",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=5",
+        },
+        {
+          id: 6,
+          name: "Dr. Moushumi Akter",
+          degrees: "MBBS, FCPS (OBGYN)",
+          exp: 10,
+          spec: "Gynecology",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=6",
+        },
+        {
+          id: 7,
+          name: "Dr. Jamil Hossain",
+          degrees: "BDS, PGT (Dental)",
+          exp: 5,
+          spec: "Dentistry",
+          loc: "Khulna",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=7",
+        },
+        {
+          id: 8,
+          name: "Dr. S.A. Khan",
+          degrees: "MBBS, BCS (Health)",
+          exp: 18,
+          spec: "General Medicine",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=8",
+        },
+        {
+          id: 9,
+          name: "Dr. Farhana Yasmin",
+          degrees: "MBBS, MD (Cardiology)",
+          exp: 11,
+          spec: "Cardiology",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=9",
+        },
+        {
+          id: 10,
+          name: "Dr. Tanvir Rahman",
+          degrees: "MBBS, D-Card (Cardiology)",
+          exp: 9,
+          spec: "Cardiology",
+          loc: "Sylhet",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=10",
+        },
+        {
+          id: 11,
+          name: "Dr. Laila Noor",
+          degrees: "MBBS, FCPS (Pediatrics)",
+          exp: 7,
+          spec: "Pediatrics",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=11",
+        },
+        {
+          id: 12,
+          name: "Dr. Aminul Haque",
+          degrees: "MBBS, MS (Neuro)",
+          exp: 14,
+          spec: "Neurology",
+          loc: "Chittagong",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=12",
+        },
+        {
+          id: 13,
+          name: "Dr. Sultana Razia",
+          degrees: "MBBS, DGO (Gynecology)",
+          exp: 12,
+          spec: "Gynecology",
+          loc: "Comilla",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=13",
+        },
+        {
+          id: 14,
+          name: "Dr. Rafiqul Bari",
+          degrees: "MBBS, FCPS (Medicine)",
+          exp: 25,
+          spec: "General Medicine",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=14",
+        },
+        {
+          id: 15,
+          name: "Dr. Mehedi Hasan",
+          degrees: "BDS (Dental)",
+          exp: 4,
+          spec: "Dentistry",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=15",
+        },
+        {
+          id: 16,
+          name: "Dr. Nilufa Zaman",
+          degrees: "MBBS, DDV (Skin)",
+          exp: 10,
+          spec: "Dermatology",
+          loc: "Mymensingh",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=16",
+        },
+        {
+          id: 17,
+          name: "Dr. Shohel Rana",
+          degrees: "MBBS, MS (Ortho)",
+          exp: 8,
+          spec: "Orthopedics",
+          loc: "Bogura",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=17",
+        },
+        {
+          id: 18,
+          name: "Dr. Afroza Begum",
+          degrees: "MBBS, FCPS (Pediatrics)",
+          exp: 13,
+          spec: "Pediatrics",
+          loc: "Dhaka",
+          verified: true,
+          img: "https://i.pravatar.cc/150?u=18",
+        },
+      ];
+
+      let searchQuery = "";
+
+      // --- 3. DOM Elements ---
+      const doctorGrid = document.getElementById("doctorGrid");
+      const searchInput = document.getElementById("searchInput");
+      const langToggle = document.getElementById("langToggle");
+      const doctorModal = document.getElementById("doctorModal");
+      const modalBody = document.getElementById("modalBody");
+
+      // --- 4. Core Functions ---
+
+      function init() {
+        renderDoctors();
+        updateUIText();
+      }
+
+      function updateUIText() {
+        const t = translations[currentLang];
+        document.getElementById("ui-title").innerText = t.title;
+        document.getElementById("ui-subtitle").innerText = t.subtitle;
+        searchInput.placeholder = t.search;
+        langToggle.innerText = t.toggle;
+      }
+
+      function renderDoctors() {
+        const t = translations[currentLang];
+        const filtered = doctors.filter((doc) => {
+          const matchesSearch =
+            doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            doc.loc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            doc.spec.toLowerCase().includes(searchQuery.toLowerCase());
+          return matchesSearch;
+        });
+
+        doctorGrid.innerHTML = "";
+        filtered.forEach((doc) => {
+          const card = document.createElement("div");
+          card.className = "doctor-card";
+          card.onclick = () => openModal(doc);
+          card.innerHTML = `
+                    <div class="doc-img-container">
+                        <img src="${doc.img}" class="doc-img" alt="${doc.name}">
+                        ${doc.verified ? '<div class="verified-badge"><i class="fa-solid fa-check"></i></div>' : ""}
+                    </div>
+                    <div class="doc-name">${doc.name}</div>
+                    <div class="doc-spec">${getTranslatedSpec(doc.spec)}</div>
+                    <div class="doc-info-short"><i class="fa-solid fa-location-dot"></i> ${doc.loc}</div>
+                `;
+          doctorGrid.appendChild(card);
+        });
+      }
+
+      function getTranslatedSpec(spec) {
+        return translations[currentLang].categories[spec] || spec;
+      }
+
+      function openModal(doc) {
+        const t = translations[currentLang];
+        modalBody.innerHTML = `
+                <img src="${doc.img}" alt="${doc.name}">
+                <h3 class="doc-name">${doc.name}</h3>
+                <p class="doc-spec">${getTranslatedSpec(doc.spec)}</p>
+                <div style="margin-top:15px">
+                    <div class="modal-detail-row"><span>${t.degrees}</span><b>${doc.degrees}</b></div>
+                    <div class="modal-detail-row"><span>${t.exp}</span><b>${doc.exp} ${t.years}</b></div>
+                    <div class="modal-detail-row"><span>${t.loc}</span><b>${doc.loc}</b></div>
+                </div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('${doc.name}', '${getTranslatedSpec(doc.spec)}')">
+                    <i class="fa-brands fa-whatsapp"></i> ${t.contact}
+                </button>
+            `;
+        doctorModal.style.display = "flex";
+      }
+
+      function contactWhatsApp(name, spec) {
+        const phone = "8801897797237";
+        const msg = `Hello Medilink AI, I would like to consult with Dr. ${name} (${spec}). Please provide further details.`;
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank");
+      }
+
+      // --- 5. Event Listeners ---
+
+      searchInput.oninput = (e) => {
+        searchQuery = e.target.value;
+        renderDoctors();
+      };
+
+      langToggle.onclick = () => {
+        currentLang = currentLang === "en" ? "bn" : "en";
+        init();
+      };
+
+      document.getElementById("closeModal").onclick = () =>
+        (doctorModal.style.display = "none");
+
+      window.onclick = (event) => {
+        if (event.target == doctorModal) doctorModal.style.display = "none";
+      };
+
+      // Initialize
+      init();
+    </script>
+  </body>
+</html>

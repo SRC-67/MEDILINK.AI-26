@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="description" content="Medilink AI - Online Pharmacy" />
+    <title>Medilink AI | Online Pharmacy</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ==========================================================================
+           MEDILINK AI - PHARMACY STYLESHEET
+           ========================================================================== */
+      :root {
+        --teal-main: #008080;
+        --teal-dark: #005959;
+        --teal-light: #e6f2f2;
+        --white: #ffffff;
+        --gray-bg: #f8f9fa;
+        --gray-light: #eef2f5;
+        --text-dark: #2c3e50;
+        --text-muted: #6c757d;
+        --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 10px 20px rgba(0, 128, 128, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--gray-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+      }
+      .container {
+        width: 92%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .text-teal {
+        color: var(--teal-main);
+      }
+      .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--text-dark);
+      }
+
+      /* --- Navbar --- */
+      .navbar {
+        background: var(--white);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: var(--shadow-sm);
+      }
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .back-btn {
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        transition: var(--transition);
+      }
+      .back-btn:hover {
+        color: var(--teal-main);
+      }
+
+      /* --- How to Order Section --- */
+      .instructions-section {
+        padding: 3rem 0 2rem;
+      }
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+      .step-card {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        border-bottom: 4px solid var(--teal-light);
+        transition: var(--transition);
+      }
+      .step-card:hover {
+        transform: translateY(-5px);
+        border-bottom-color: var(--teal-main);
+      }
+      .step-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--teal-light);
+        color: var(--teal-main);
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+      }
+      .step-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .step-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      /* --- Search & Filters --- */
+      .catalog-controls {
+        padding: 2rem 0;
+        background: var(--white);
+        margin-bottom: 2rem;
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+      }
+      .search-bar-wrapper {
+        position: relative;
+        max-width: 600px;
+        margin: 0 auto 1.5rem;
+        width: 90%;
+      }
+      .search-bar-wrapper i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+      }
+      .search-input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border-radius: 50px;
+        border: 2px solid var(--gray-light);
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        outline: none;
+        transition: var(--transition);
+      }
+      .search-input:focus {
+        border-color: var(--teal-main);
+      }
+
+      .filters {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 0 1rem;
+      }
+      .filter-btn {
+        background: var(--gray-light);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--teal-main);
+        color: var(--white);
+      }
+
+      /* --- Medicine Grid --- */
+      .medicine-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.5rem;
+        padding-bottom: 4rem;
+      }
+      .med-card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+      }
+      .med-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+      .med-img-box {
+        height: 180px;
+        background: var(--teal-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--teal-main);
+        font-size: 4rem;
+      }
+      .med-content {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+      .med-cat {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--teal-main);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+      }
+      .med-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .med-symptoms {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 15px;
+        flex-grow: 1;
+      }
+      .med-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+      }
+      .med-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-dark);
+      }
+      .btn-order {
+        background: var(--teal-main);
+        color: var(--white);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .btn-order:hover {
+        background: var(--teal-dark);
+      }
+
+      /* --- Checkout Modal --- */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: var(--white);
+        width: 90%;
+        max-width: 500px;
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+        transform: translateY(30px);
+        transition: var(--transition);
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .close-modal:hover {
+        color: #e74c3c;
+      }
+
+      .modal-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--gray-light);
+        padding-bottom: 1rem;
+      }
+      .modal-med-name {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--teal-main);
+      }
+      .modal-med-price {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+      .form-control {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+        transition: var(--transition);
+      }
+      .form-control:focus {
+        border-color: var(--teal-main);
+      }
+
+      .payment-methods {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .payment-label {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: var(--transition);
+      }
+      .payment-label.selected {
+        border-color: var(--teal-main);
+        background: var(--teal-light);
+        color: var(--teal-dark);
+      }
+      .payment-label input {
+        display: none;
+      }
+
+      .bkash-details {
+        background: var(--gray-light);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        display: none;
+        border-left: 4px solid #e2136e; /* bKash pink */
+      }
+      .bkash-details.active {
+        display: block;
+      }
+      .bkash-details p {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+      }
+
+      .btn-confirm {
+        width: 100%;
+        background: #25d366;
+        color: var(--white);
+        border: none;
+        padding: 12px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn-confirm:hover {
+        background: #1ebe57;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-muted);
+        grid-column: 1/-1;
+      }
+
+      /* --- Mobile Specific Overrides --- */
+      @media (max-width: 768px) {
+        .filters {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          justify-content: flex-start;
+          padding-bottom: 10px;
+        }
+        .filters::-webkit-scrollbar {
+          display: none;
+        }
+        .filter-btn {
+          white-space: nowrap;
+        }
+        .medicine-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="back-btn"
+          ><i class="fa-solid fa-arrow-left"></i
+        ></a>
+        <div class="logo">
+          <i class="fa-solid fa-pills text-teal"></i> MEDILINK Pharmacy
+        </div>
+        <div style="width: 20px"></div>
+        <!-- Spacer for flex alignment -->
+      </div>
+    </header>
+
+    <main>
+      <!-- HOW TO ORDER -->
+      <section class="instructions-section container">
+        <h2 class="section-title">How to Order</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="step-title">1. Find Medicine</h3>
+            <p class="step-desc">
+              Search by medicine name or enter your symptoms.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fa-solid fa-hand-pointer"></i>
+            </div>
+            <h3 class="step-title">2. Click Order Now</h3>
+            <p class="step-desc">
+              Select your medicine and fill in your delivery details.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h3 class="step-title">3. Send via WhatsApp</h3>
+            <p class="step-desc">
+              Confirm to generate an instant WhatsApp order to our pharmacy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG CONTROLS -->
+      <section class="container catalog-controls">
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-search"></i>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search by name (e.g. Napa) or symptom (e.g. Fever)..."
+          />
+        </div>
+        <div class="filters" id="filter-container">
+          <button class="filter-btn active" data-filter="All">
+            All Medicines
+          </button>
+          <button class="filter-btn" data-filter="Painkillers">
+            Painkillers
+          </button>
+          <button class="filter-btn" data-filter="Gastric">Gastric</button>
+          <button class="filter-btn" data-filter="Diabetes">Diabetes</button>
+          <button class="filter-btn" data-filter="Heart">Heart</button>
+          <button class="filter-btn" data-filter="Vitamins">Vitamins</button>
+        </div>
+      </section>
+
+      <!-- MEDICINE GRID -->
+      <section class="container">
+        <div id="medicine-grid" class="medicine-grid">
+          <!-- Javascript will inject cards here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-modal" id="close-modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-header">
+          <p
+            style="
+              color: var(--text-muted);
+              font-size: 0.9rem;
+              margin-bottom: 5px;
+            "
+          >
+            You are ordering:
+          </p>
+          <h3 id="modal-med-name" class="modal-med-name">Medicine Name</h3>
+          <p id="modal-med-price" class="modal-med-price">৳0.00</p>
+        </div>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="cust-name">Full Name</label>
+            <input
+              type="text"
+              id="cust-name"
+              class="form-control"
+              required
+              placeholder="e.g. John Doe"
+            />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Phone Number</label>
+            <input
+              type="tel"
+              id="cust-phone"
+              class="form-control"
+              required
+              placeholder="01XXXXXXXXX"
+            />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Full Delivery Address</label>
+            <textarea
+              id="cust-address"
+              class="form-control"
+              rows="3"
+              required
+              placeholder="House, Road, Area, City"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method</label>
+            <div class="payment-methods">
+              <label class="payment-label selected" id="label-cod">
+                <input type="radio" name="payment" value="COD" checked />
+                <i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery
+              </label>
+              <label class="payment-label" id="label-bkash">
+                <input type="radio" name="payment" value="bKash" />
+                <i class="fa-solid fa-mobile-screen"></i> bKash
+              </label>
+            </div>
+          </div>
+
+          <div id="bkash-section" class="bkash-details">
+            <p>
+              Please Send Money to <strong>01897797237</strong> and enter the
+              Transaction ID below.
+            </p>
+            <div class="form-group" style="margin-bottom: 0">
+              <input
+                type="text"
+                id="trx-id"
+                class="form-control"
+                placeholder="TrxID (e.g. 8HUX9A...)"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-confirm">
+            <i class="fa-brands fa-whatsapp fa-lg"></i> Confirm Order
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // ==========================================
+        // 1. DATA STRUCTURE (MEDICINE CATALOG)
+        // ==========================================
+        const medicines = [
+          {
+            id: 1,
+            name: "Napa Extend 665mg",
+            price: 20,
+            category: "Painkillers",
+            symptoms: ["fever", "headache", "body ache", "pain"],
+            icon: "fa-pills",
+          },
+          {
+            id: 2,
+            name: "Seclo 20mg",
+            price: 50,
+            category: "Gastric",
+            symptoms: ["acidity", "gastric", "heartburn", "stomach pain"],
+            icon: "fa-capsules",
+          },
+          {
+            id: 3,
+            name: "Comet 500mg",
+            price: 30,
+            category: "Diabetes",
+            symptoms: ["diabetes", "sugar", "blood sugar"],
+            icon: "fa-tablets",
+          },
+          {
+            id: 4,
+            name: "Eco-Aspirin 75mg",
+            price: 15,
+            category: "Heart",
+            symptoms: ["heart", "chest pain", "blood thinner"],
+            icon: "fa-heart-pulse",
+          },
+          {
+            id: 5,
+            name: "Ceevit 250mg",
+            price: 25,
+            category: "Vitamins",
+            symptoms: ["vitamin", "immunity", "scurvy", "weakness"],
+            icon: "fa-lemon",
+          },
+          {
+            id: 6,
+            name: "Ace 500mg",
+            price: 12,
+            category: "Painkillers",
+            symptoms: ["fever", "headache", "toothache"],
+            icon: "fa-pills",
+          },
+          {
+            id: 7,
+            name: "Maxpro 20mg",
+            price: 60,
+            category: "Gastric",
+            symptoms: ["ulcer", "gastric", "acidity"],
+            icon: "fa-capsules",
+          },
+          {
+            id: 8,
+            name: "Diamicron 500mg",
+            price: 45,
+            category: "Diabetes",
+            symptoms: ["diabetes", "high sugar"],
+            icon: "fa-tablets",
+          },
+          {
+            id: 9,
+            name: "Cardipro 2.5mg",
+            price: 80,
+            category: "Heart",
+            symptoms: ["blood pressure", "hypertension", "heart"],
+            icon: "fa-heart-pulse",
+          },
+          {
+            id: 10,
+            name: "Bexipel",
+            price: 35,
+            category: "Vitamins",
+            symptoms: ["vitamin b", "nerve pain", "weakness"],
+            icon: "fa-capsules",
+          },
+          {
+            id: 11,
+            name: "Ketrolac 10mg",
+            price: 100,
+            category: "Painkillers",
+            symptoms: ["severe pain", "surgery pain", "toothache"],
+            icon: "fa-pills",
+          },
+          {
+            id: 12,
+            name: "Sergel 20mg",
+            price: 70,
+            category: "Gastric",
+            symptoms: ["acidity", "chest pain", "gastric"],
+            icon: "fa-capsules",
+          },
+          {
+            id: 13,
+            name: "Galvus Met",
+            price: 150,
+            category: "Diabetes",
+            symptoms: ["diabetes type 2", "sugar"],
+            icon: "fa-tablets",
+          },
+          {
+            id: 14,
+            name: "Angilock 50mg",
+            price: 55,
+            category: "Heart",
+            symptoms: ["hypertension", "high bp", "heart"],
+            icon: "fa-heart-pulse",
+          },
+          {
+            id: 15,
+            name: "Zinc B",
+            price: 40,
+            category: "Vitamins",
+            symptoms: ["immunity", "hair fall", "zinc deficiency"],
+            icon: "fa-vial",
+          },
+        ];
+
+        // ==========================================
+        // 2. DOM ELEMENTS & STATE
+        // ==========================================
+        const grid = document.getElementById("medicine-grid");
+        const searchInput = document.getElementById("search-input");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+
+        const modal = document.getElementById("checkout-modal");
+        const closeModalBtn = document.getElementById("close-modal");
+        const checkoutForm = document.getElementById("checkout-form");
+
+        const radioCOD = document.querySelector('input[value="COD"]');
+        const radioBkash = document.querySelector('input[value="bKash"]');
+        const labelCOD = document.getElementById("label-cod");
+        const labelBkash = document.getElementById("label-bkash");
+        const bkashSection = document.getElementById("bkash-section");
+        const trxInput = document.getElementById("trx-id");
+
+        let currentCategory = "All";
+        let currentSearch = "";
+        let selectedMedicine = null;
+
+        // ==========================================
+        // 3. RENDER & FILTER LOGIC
+        // ==========================================
+        function renderMedicines() {
+          grid.innerHTML = "";
+
+          // Apply Filters
+          const filteredData = medicines.filter((med) => {
+            // Category Match
+            const matchCategory =
+              currentCategory === "All" || med.category === currentCategory;
+
+            // Search Match (Name OR Symptoms)
+            const searchLower = currentSearch.toLowerCase();
+            const matchSearch =
+              med.name.toLowerCase().includes(searchLower) ||
+              med.symptoms.some((sym) =>
+                sym.toLowerCase().includes(searchLower),
+              );
+
+            return matchCategory && matchSearch;
+          });
+
+          // Display Empty State if no matches
+          if (filteredData.length === 0) {
+            grid.innerHTML = `<div class="empty-state">
+                        <i class="fa-solid fa-box-open fa-3x mb-3" style="color:#ddd;"></i>
+                        <h3>No medicines found</h3>
+                        <p>Try searching for a different name or symptom.</p>
+                    </div>`;
+            return;
+          }
+
+          // Render Cards
+          filteredData.forEach((med) => {
+            const card = document.createElement("div");
+            card.className = "med-card";
+            card.innerHTML = `
+                        <div class="med-img-box"><i class="fa-solid ${med.icon}"></i></div>
+                        <div class="med-content">
+                            <p class="med-cat">${med.category}</p>
+                            <h3 class="med-title">${med.name}</h3>
+                            <p class="med-symptoms">Treats: ${med.symptoms.slice(0, 3).join(", ")}</p>
+                            <div class="med-footer">
+                                <span class="med-price">৳${med.price}</span>
+                                <button class="btn-order" data-id="${med.id}">Order Now</button>
+                            </div>
+                        </div>
+                    `;
+            grid.appendChild(card);
+          });
+
+          // Re-attach event listeners to new buttons
+          document.querySelectorAll(".btn-order").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              const medId = parseInt(e.target.getAttribute("data-id"));
+              openCheckoutModal(medId);
+            });
+          });
+        }
+
+        // Search Event
+        searchInput.addEventListener("input", (e) => {
+          currentSearch = e.target.value;
+          renderMedicines();
+        });
+
+        // Category Filter Event
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            filterBtns.forEach((b) => b.classList.remove("active"));
+            e.target.classList.add("active");
+            currentCategory = e.target.getAttribute("data-filter");
+            renderMedicines();
+          });
+        });
+
+        // Initial Render
+        renderMedicines();
+
+        // ==========================================
+        // 4. CHECKOUT MODAL & PAYMENT LOGIC
+        // ==========================================
+        function openCheckoutModal(id) {
+          selectedMedicine = medicines.find((m) => m.id === id);
+          document.getElementById("modal-med-name").innerText =
+            selectedMedicine.name;
+          document.getElementById("modal-med-price").innerText =
+            `৳${selectedMedicine.price}`;
+
+          // Reset form & prefill from localStorage if available
+          checkoutForm.reset();
+          const savedUser = JSON.parse(
+            localStorage.getItem("medilinkUser") || "{}",
+          );
+          if (savedUser.name)
+            document.getElementById("cust-name").value = savedUser.name;
+
+          // Reset Payment to COD by default
+          radioCOD.checked = true;
+          handlePaymentToggle();
+
+          modal.classList.add("active");
+        }
+
+        function closeCheckoutModal() {
+          modal.classList.remove("active");
+          selectedMedicine = null;
+        }
+
+        closeModalBtn.addEventListener("click", closeCheckoutModal);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeCheckoutModal();
+        });
+
+        // Toggle Payment Method Visuals & Requirements
+        function handlePaymentToggle() {
+          if (radioBkash.checked) {
+            labelBkash.classList.add("selected");
+            labelCOD.classList.remove("selected");
+            bkashSection.classList.add("active");
+            trxInput.setAttribute("required", "true");
+          } else {
+            labelCOD.classList.add("selected");
+            labelBkash.classList.remove("selected");
+            bkashSection.classList.remove("active");
+            trxInput.removeAttribute("required");
+          }
+        }
+
+        radioCOD.addEventListener("change", handlePaymentToggle);
+        radioBkash.addEventListener("change", handlePaymentToggle);
+
+        // ==========================================
+        // 5. WHATSAPP ORDER GENERATOR
+        // ==========================================
+        checkoutForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          if (!selectedMedicine) return;
+
+          const name = document.getElementById("cust-name").value.trim();
+          const phone = document.getElementById("cust-phone").value.trim();
+          const address = document.getElementById("cust-address").value.trim();
+          const paymentMethod = radioBkash.checked
+            ? "bKash"
+            : "Cash on Delivery";
+          const trxId = trxInput.value.trim();
+
+          // Save basic info to localStorage for future use
+          const userData = JSON.parse(
+            localStorage.getItem("medilinkUser") || "{}",
+          );
+          userData.name = name;
+          localStorage.setItem("medilinkUser", JSON.stringify(userData));
+
+          // Construct WhatsApp Message
+          let message = `*NEW ORDER - MEDILINK AI*\n`;
+          message += `Medicine: ${selectedMedicine.name}\n`;
+          message += `Price: ৳${selectedMedicine.price}\n`;
+          message += `-------------------------\n`;
+          message += `Customer: ${name}\n`;
+          message += `Phone: ${phone}\n`;
+          message += `Address: ${address}\n`;
+          message += `Payment: ${paymentMethod}`;
+
+          if (paymentMethod === "bKash") {
+            message += `\nTrxID: ${trxId}`;
+          }
+
+          // Target WhatsApp Number
+          const waNumber = "8801897797237";
+          const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+          // Launch WhatsApp and close modal
+          window.open(waLink, "_blank");
+          closeCheckoutModal();
+        });
+      });
+    </script>
+  </body>
+</html>
